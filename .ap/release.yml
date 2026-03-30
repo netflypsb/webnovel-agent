@@ -1,0 +1,134 @@
+# Release Configuration for Webnovel Agent Package
+
+# Release Automation Settings
+release:
+  auto_tag: true
+  auto_changelog: true
+  github_release: true
+  registry_publish: true
+  
+# Channel Configuration
+channels:
+  stable:
+    condition: "tag matches ^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    description: "Stable releases for production use"
+    auto_promote: true
+    
+  beta:
+    condition: "tag matches ^v[0-9]+\\.[0-9]+\\.[0-9]+-beta"
+    description: "Beta releases for testing new features"
+    auto_promote: false
+    
+  alpha:
+    condition: "branch == 'develop'"
+    description: "Alpha releases for development testing"
+    auto_promote: false
+
+# Changelog Settings
+changelog:
+  auto_generate: true
+  include_commits: true
+  include_prs: true
+  format: markdown
+  
+  # Sections to include in changelog
+  sections:
+    - title: "🚀 Features"
+      regex: "feat|feature"
+    - title: "🐛 Bug Fixes"
+      regex: "fix|bugfix"
+    - title: "🔧 Improvements"
+      regex: "improve|enhancement"
+    - title: "💥 Breaking Changes"
+      regex: "breaking|break"
+    - title: "📝 Documentation"
+      regex: "docs|documentation"
+
+# GitHub Release Settings
+github:
+  # Release draft mode
+  draft: false
+  
+  # Pre-release detection
+  prerelease:
+    beta: true
+    alpha: true
+    rc: true
+  
+  # Generate release notes
+  release_notes: true
+  
+  # Assets to include
+  assets:
+    - dist/*.ap
+    - dist/checksums.txt
+    - security/security-report.json
+    - docs/CHANGELOG.md
+
+# Registry Publishing
+registry:
+  # Primary registry
+  primary: https://registry.agentpackage.org
+  
+  # Backup registries
+  backup:
+    - https://packages.company.com
+  
+  # Publishing metadata
+  metadata:
+    category: writing
+    tags: ["novel", "writing", "creativity", "ai", "mcp", "claude"]
+    license: MIT
+    homepage: https://github.com/netflypsb/webnovel-free-mcp
+    
+  # Quality gates
+  quality_gates:
+    min_trust_score: 90
+    test_coverage: 80
+    security_scan: pass
+    
+# Notification Settings
+notifications:
+  # Discord notifications
+  discord:
+    webhook_url: $DISCORD_WEBHOOK_URL
+    channels:
+      - releases
+      - security
+    
+  # Email notifications
+  email:
+    enabled: true
+    recipients:
+      - team@webnovel-agent.com
+
+# Post-Release Actions
+post_release:
+  # Update documentation
+  update_docs: true
+  
+  # Create GitHub discussion
+  create_discussion: true
+  
+  # Tweet about release
+  tweet: false
+  
+  # Update website
+  update_website: false
+
+# Rollback Settings
+rollback:
+  # Automatic rollback on failure
+  auto_rollback: true
+  
+  # Rollback conditions
+  conditions:
+    - installation_rate < 50%
+    - error_rate > 5%
+    - security_scan: fail
+    
+  # Rollback actions
+  actions:
+    - unpublish_from_registry
+    - create_issue
+    - notify_team

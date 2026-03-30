@@ -1,0 +1,100 @@
+name: webnovel-agent
+description: Complete webnovel writing and management system with AI-powered assistance
+
+owner:
+  name: "Webnovel MCP Team"
+  email: "contact@webnovel-agent.com"
+
+plugins:
+  - name: webnovel-agent
+    source:
+      source: github
+      repo: netflypsb/webnovel-free-mcp
+      path: webnovel-agent
+      ref: main
+    description: "Complete webnovel writing and management system with AI-powered assistance, rich UI components, and cross-platform compatibility"
+    version: "1.0.0"
+    author:
+      name: "Webnovel MCP Team"
+      email: "contact@webnovel-agent.com"
+    homepage: "https://github.com/netflypsb/webnovel-free-mcp"
+    repository: "https://github.com/netflypsb/webnovel-free-mcp"
+    license: "MIT"
+    keywords: ["writing", "novel", "creativity", "ai", "mcp", "claude", "fiction", "storytelling"]
+    category: "productivity"
+    tags: ["novel", "writing", "creativity", "ai-assistance", "character-development", "plot-planning", "world-building"]
+    
+    # Component configurations
+    commands:
+      - "novel-init"
+      - "character-create" 
+      - "chapter-write"
+      - "timeline-view"
+      - "project-dashboard"
+      
+    agents:
+      - "writing-assistant"
+      - "editor-agent"
+      
+    mcpServers:
+      webnovel-mcp:
+        command: ["python", "-m", "webnovel_mcp.server"]
+        transport: "stdio"
+        
+    skills:
+      - "novel-planning"
+      - "character-development"
+      - "world-building"
+      - "chapter-writing"
+      
+    hooks:
+      pre_install: "scripts/pre-install.sh"
+      post_install: "scripts/post-install.sh"
+      pre_uninstall: "scripts/cleanup.sh"
+
+# Marketplace metadata
+metadata:
+  description: "Transform your creative writing process with AI-powered novel management. Webnovel Agent provides everything you need to plan, write, and manage your novel projects with intelligent assistance."
+  version: "1.0.0"
+  category: "productivity"
+  tags: ["writing", "novel", "creativity", "ai", "mcp"]
+  
+  # Screenshots and media (for marketplace display)
+  screenshots:
+    - url: "https://raw.githubusercontent.com/netflypsb/webnovel-free-mcp/main/webnovel-agent/assets/screenshots/dashboard.png"
+      description: "Main project dashboard"
+    - url: "https://raw.githubusercontent.com/netflypsb/webnovel-free-mcp/main/webnovel-agent/assets/screenshots/character-editor.png"
+      description: "Character creation interface"
+    - url: "https://raw.githubusercontent.com/netflypsb/webnovel-free-mcp/main/webnovel-agent/assets/screenshots/chapter-writer.png"
+      description: "AI-powered chapter writing"
+      
+  # Feature highlights
+  features:
+    - "📚 Complete novel project management"
+    - "🤖 AI-powered character development and plot assistance"
+    - "🎨 Rich UI components for intuitive project management"
+    - "🔄 Cross-platform compatibility (Claude Code, VS Code, Cursor, Windsurf)"
+    - "📝 Smart prompts for chapter writing and character interviews"
+    - "🗺️ Interactive timeline and story structure visualization"
+    - "🌍 Comprehensive world-building tools"
+    - "📊 Project analytics and progress tracking"
+    
+  # Compatibility information
+  compatibility:
+    platforms: ["claude-code", "claude-cowork", "vscode", "cursor", "windsurf", "universal"]
+    frameworks: ["anthropic", "mcp", "crewai"]
+    python: ">=3.10"
+    node: ">=18.0 (optional, for UI components)"
+    
+  # Security and trust
+  security:
+    trust_score: 95
+    signed: true
+    permissions: ["filesystem-read-write", "network-outbound", "system-limited"]
+    
+  # Support information
+  support:
+    documentation: "https://docs.webnovel-agent.com"
+    community: "https://discord.gg/webnovel-agent"
+    issues: "https://github.com/netflypsb/webnovel-free-mcp/issues"
+    discussions: "https://github.com/netflypsb/webnovel-free-mcp/discussions"

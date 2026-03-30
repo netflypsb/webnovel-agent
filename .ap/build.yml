@@ -1,0 +1,98 @@
+# Build Configuration for Webnovel Agent Package
+
+# Package Information
+name: webnovel-agent
+version: 1.0.0
+description: Complete webnovel writing and management system
+
+# Build Settings
+build:
+  # Include source files
+  include:
+    - src/webnovel_mcp/**/*
+    - ui/src/**/*
+    - ui/dist/**/*
+    - scripts/**/*
+    - templates/**/*
+    - docs/**/*
+  
+  # Exclude development files
+  exclude:
+    - .git/**
+    - .venv/**
+    - __pycache__/**
+    - node_modules/**
+    - *.pyc
+    - .DS_Store
+    - .env.local
+    - .env.development.local
+    - .env.test.local
+    - .env.production.local
+
+# Analysis Settings
+analysis:
+  # Security scanning
+  security_scan: true
+  dependency_check: true
+  vulnerability_scan: true
+  
+  # Code quality
+  code_quality: true
+  test_coverage: true
+  
+  # Semantic verification
+  semantic_analysis: true
+  manifest_validation: true
+
+# Signing Settings
+signing:
+  enabled: true
+  algorithm: Ed25519
+  key_file: ~/.ap/private.pem
+  
+# Compression Settings
+compression:
+  enabled: true
+  algorithm: gzip
+  level: 6
+
+# Output Settings
+output:
+  directory: dist
+  filename_format: "{{name}}-{{version}}.ap"
+  include_checksum: true
+  include_manifest: true
+
+# Testing Settings
+test:
+  platforms:
+    - claude-code
+    - vscode
+    - cursor
+    - universal
+  
+  test_types:
+    - unit
+    - integration
+    - security
+    - compatibility
+  
+  coverage_threshold: 80
+
+# Publishing Settings
+publish:
+  github_release: true
+  universal_registry: true
+  
+  # Metadata for registries
+  metadata:
+    category: productivity
+    tags: ["writing", "novel", "creativity", "ai", "mcp"]
+    license: MIT
+    homepage: https://github.com/netflypsb/webnovel-free-mcp
+    
+    # Screenshots (for marketplace)
+    screenshots:
+      - ui/assets/screenshots/dashboard.png
+      - ui/assets/screenshots/character-editor.png
+      - ui/assets/screenshots/chapter-writer.png

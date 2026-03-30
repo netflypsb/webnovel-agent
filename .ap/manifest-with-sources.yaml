@@ -1,0 +1,37 @@
+# Webnovel Agent Package
+
+apiVersion: ap/v1
+kind: AgentPackage
+metadata:
+  name: webnovel-agent
+  version: 1.0.0
+  description: "Complete webnovel writing and management system with AI-powered assistance"
+  author: "Webnovel MCP Team"
+  license: MIT
+  homepage: "https://github.com/netflypsb/webnovel-agent"
+
+# Source Code References
+sources:
+  mcp_server:
+    type: git_submodule
+    repository: https://github.com/netflypsb/webnovel-free-mcp
+    path: src/webnovel_mcp
+    version: main
+    description: "Core MCP server for webnovel project management"
+    
+  # Alternative: Direct git reference
+  # mcp_server:
+  #   type: git_reference
+  #   repository: https://github.com/netflypsb/webnovel-free-mcp
+  #   path: src/webnovel_mcp
+  #   version: main
+
+# Universal Capability Declaration
+capabilities:
+  mcp_servers:
+    - name: webnovel-mcp
+      version: 1.0.0
+      description: "Core webnovel project management server"
+      transport: stdio
+      command: ["python", "-m", "webnovel_mcp.server"]
+      source_ref: mcp_server  # Reference to the source above
